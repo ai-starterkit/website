@@ -20,11 +20,13 @@
   {% if cmp.tabs.size > 0 %}<details class="diff">
     <summary>{{ cmp.heading | sk_md }} <span>{{ cmp.summary | sk_md }}</span></summary>
     <div class="in">
-      <div class="vs-tabs" role="tablist" aria-label="Example requests">{% for tab in cmp.tabs %}<button class="vs-tab" type="button" role="tab" data-vs="{{ forloop.index0 }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ tab.name | sk_plain | escape }}</button>{% endfor %}</div>
+      <div class="vs-tabs" role="tablist" aria-label="Example requests">{% for tab in cmp.tabs %}<button class="vs-tab" type="button" role="tab" id="vs-tab-{{ forloop.index0 }}" aria-controls="vs-panel" data-vs="{{ forloop.index0 }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" tabindex="{% if forloop.first %}0{% else %}-1{% endif %}">{{ tab.name | sk_plain | escape }}</button>{% endfor %}</div>
+      <div id="vs-panel" role="tabpanel" aria-labelledby="vs-tab-0" tabindex="0">
       <div class="vs-prompt"><b>{{ cmp.request_label | sk_md }}</b><span id="vsq"></span></div>
       <div class="vs">
         <div class="col"><span class="who">{{ cmp.general_label | sk_md }}</span><div class="resp" id="vsa"></div><p class="why"><b>{{ cmp.missing_label | sk_md }}</b> <span id="vsaw"></span></p></div>
         <div class="col ours"><span class="who">{{ cmp.companion_label | sk_md }}</span><div class="resp" id="vsb"></div><p class="why"><b>{{ cmp.aligned_label | sk_md }}</b> <span id="vsbw"></span></p></div>
+      </div>
       </div>
       {% if cmp.footnote %}<p class="src-note">{{ cmp.footnote | sk_md }}</p>{% endif %}
     </div>

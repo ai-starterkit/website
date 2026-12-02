@@ -62,7 +62,12 @@
   function showVs(i) {
     var v = D.comparisons[i];
     if (!v) return;
-    document.querySelectorAll('.vs-tab').forEach(function (t) { t.setAttribute('aria-selected', +t.dataset.vs === i ? 'true' : 'false'); });
+    document.querySelectorAll('.vs-tab').forEach(function (t) {
+      var on = +t.dataset.vs === i;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (on) { var pn = document.getElementById('vs-panel'); if (pn) pn.setAttribute('aria-labelledby', t.id); }
+    });
     document.getElementById('vsq').textContent = v.q;
     document.getElementById('vsa').innerHTML = v.a;
     document.getElementById('vsaw').textContent = v.aw;
@@ -70,6 +75,21 @@
     document.getElementById('vsbw').textContent = v.bw;
   }
   document.querySelectorAll('.vs-tab').forEach(function (t) { t.addEventListener('click', function () { showVs(+t.dataset.vs); }); });
+  /* Arrow keys, Home and End move between the example tabs, as screen reader users expect for tabs. */
+  var vsList = document.querySelector('.vs-tabs');
+  if (vsList) {
+    vsList.addEventListener('keydown', function (e) {
+      var tabs = Array.prototype.slice.call(vsList.querySelectorAll('.vs-tab'));
+      var cur = tabs.indexOf(document.activeElement);
+      if (cur < 0) return;
+      var next = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      next = (next + tabs.length) % tabs.length;
+      showVs(+tabs[next].dataset.vs);
+      tabs[next].focus();
+    });
+  }
   showVs(0);
 
   /* ---- copy helper ---- */
