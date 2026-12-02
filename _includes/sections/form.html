@@ -6,7 +6,7 @@
 <form class="cform" id="cf" data-to="{{ fm.send_to | escape }}" data-done="{{ fm.after_sending | sk_plain | escape }}">
   <label>{{ fm.name_label | sk_md }}<input id="cf-name" name="name" type="text" autocomplete="name"></label>
   <label>{{ fm.email_label | sk_md }}<input id="cf-email" name="email" type="email" autocomplete="email"></label>
-  <label>{{ fm.institution_label | sk_md }}<input id="cf-inst" name="institution" type="text"></label>
+  <label>{{ fm.institution_label | sk_md }}<input id="cf-inst" name="institution" type="text" autocomplete="organization"></label>
   <label>{{ fm.topic_label | sk_md }}<select id="cf-topic" name="topic">{% for o in fm.topics %}<option>{{ o | sk_md }}</option>{% endfor %}</select></label>
   <label class="full">{{ fm.message_label | sk_md }}<textarea id="cf-msg" name="message" rows="4"></textarea></label>
   <label class="check full"><input id="cf-contact" type="checkbox" checked> {{ fm.contact_checkbox | sk_md }}</label>
