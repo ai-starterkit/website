@@ -35,9 +35,9 @@
     var nx = parts[(i + 1) % parts.length];
     det.innerHTML =
       '<span class="kick">' + (i + 1) + ' · ' + esc(p.name) + '</span><p class="q">' + esc(p.q) + '</p>' +
-      (p.ai.length ? '<div class="blk"><h4>' + esc(L.helps) + '</h4><ul>' + p.ai.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
-      (p.sci ? '<div class="blk"><h4>' + esc(L.science) + '</h4><p class="sci">' + esc(p.sci) + '</p></div>' : '') +
-      (p.uses.length ? '<div class="blk"><h4>' + esc(L.uses) + '</h4><div class="uses">' + p.uses.map(function (u) {
+      (p.ai.length ? '<div class="blk"><h3>' + esc(L.helps) + '</h3><ul>' + p.ai.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
+      (p.sci ? '<div class="blk"><h3>' + esc(L.science) + '</h3><p class="sci">' + esc(p.sci) + '</p></div>' : '') +
+      (p.uses.length ? '<div class="blk"><h3>' + esc(L.uses) + '</h3><div class="uses">' + p.uses.map(function (u) {
         return '<a href="' + esc(u.href) + '"' + (u.ext ? ' target="_blank" rel="noopener"' : '') + (u.filter ? ' data-goto="' + esc(p.key) + '"' : '') + '>' + esc(u.label) + (u.ext ? ' ↗' : ' →') + '</a>';
       }).join('') + '</div></div>' : '') +
       (parts.length > 1 ? '<button class="btn ghost nextp" type="button" data-next="' + esc(nx.key) + '">' + esc(L.next) + ' ' + esc(nx.name) + ' →</button>' : '');

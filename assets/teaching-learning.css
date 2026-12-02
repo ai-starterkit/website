@@ -42,7 +42,7 @@
 @media (max-width:440px){.node{font-size:14.5px;padding:5px 10px}.node small{font-size:9px}}
 .fwdetail{display:flex;flex-direction:column;gap:12px;min-width:0;padding-top:4px}
 .fwdetail .q{font-family:var(--f-head);font-style:italic;font-size:22px;line-height:1.25;color:var(--green)}
-.fwdetail h4{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fwdetail h3{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .fwdetail .blk{display:flex;flex-direction:column;gap:5px;border-top:1px solid var(--rule);padding-top:10px}
 .fwdetail ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:14.5px}
 .fwdetail .sci{font-size:14.5px}
@@ -58,7 +58,7 @@
 .task{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .task .nd{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);font-weight:600}
 .task .im{font-family:var(--f-head);font-style:italic;font-size:19px;line-height:1.3;color:var(--fg)}
-.task h4{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.task h3{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .task pre{margin:0;font-family:var(--f-mono);font-size:12.5px;line-height:1.5;white-space:pre-wrap;background:var(--panel);border-radius:6px;padding:10px 12px;color:var(--fg)}
 .task .get{font-size:14px;color:var(--fg)}
 .task .act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:4px}

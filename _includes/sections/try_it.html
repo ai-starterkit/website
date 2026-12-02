@@ -14,7 +14,7 @@
     {%- assign part = parts | where: "short_name", t.part | first -%}
     {%- if forloop.index > 1 %}
 {% endif -%}
-    <div class="task"><span class="nd">{% if part %}{{ part.number | sk_plain | split: " " | first | escape }} · {{ part.short_name | sk_plain | escape }}{% else %}{{ t.part | sk_md }}{% endif %}</span><p class="im">{{ t.quote | sk_md }}</p><h4>{{ tr.prompt_label | sk_md }}</h4><pre>{{ t.prompt | escape }}</pre>{% if t.you_get %}<p class="get"><b>{{ tr.result_label | sk_md }}</b> {{ t.you_get | sk_md }}</p>{% endif %}<div class="act"><button class="ibtn" type="button" data-copy>{{ tr.copy_button | sk_md }}</button>{% if companion != "" %}<a class="btn" href="{{ companion }}"{{ companion | sk_target }}>{{ tr.open_button | sk_md }}</a>{% endif %}<span class="ok" aria-live="polite"></span></div></div>
+    <div class="task"><span class="nd">{% if part %}{{ part.number | sk_plain | split: " " | first | escape }} · {{ part.short_name | sk_plain | escape }}{% else %}{{ t.part | sk_md }}{% endif %}</span><p class="im">{{ t.quote | sk_md }}</p><h3>{{ tr.prompt_label | sk_md }}</h3><pre>{{ t.prompt | escape }}</pre>{% if t.you_get %}<p class="get"><b>{{ tr.result_label | sk_md }}</b> {{ t.you_get | sk_md }}</p>{% endif %}<div class="act"><button class="ibtn" type="button" data-copy>{{ tr.copy_button | sk_md }}</button>{% if companion != "" %}<a class="btn" href="{{ companion }}"{{ companion | sk_target }}>{{ tr.open_button | sk_md }}</a>{% endif %}<span class="ok" aria-live="polite"></span></div></div>
   {%- endfor -%}
   </div>
   {% if cmp.tabs.size > 0 %}<details class="diff">
