@@ -133,3 +133,4 @@ details.diff .in{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px
 /* resources: node tag */
 .card .ndtag{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .card.slot{border:1.5px dashed var(--wf-line);background:var(--panel)}
+#tl-library:focus{outline:none}

@@ -53,7 +53,11 @@
       if (!a) return;
       e.preventDefault();
       setPart(a.dataset.goto);
-      document.getElementById('tl-library').scrollIntoView();
+      /* Move keyboard focus along with the scroll, so keyboard and screen reader users land in the library. */
+      var libSec = document.getElementById('tl-library');
+      libSec.scrollIntoView();
+      if (!libSec.hasAttribute('tabindex')) libSec.setAttribute('tabindex', '-1');
+      libSec.focus({ preventScroll: true });
     });
     showNode(parts[0].key);
   }
