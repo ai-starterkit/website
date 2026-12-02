@@ -35,9 +35,9 @@
     var nx = parts[(i + 1) % parts.length];
     det.innerHTML =
       '<span class="kick">' + (i + 1) + ' · ' + esc(p.name) + '</span><p class="q">' + esc(p.q) + '</p>' +
-      (p.ai.length ? '<div class="blk"><h4>' + esc(L.helps) + '</h4><ul>' + p.ai.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
-      (p.sci ? '<div class="blk"><h4>' + esc(L.science) + '</h4><p class="sci">' + esc(p.sci) + '</p></div>' : '') +
-      (p.uses.length ? '<div class="blk"><h4>' + esc(L.uses) + '</h4><div class="uses">' + p.uses.map(function (u) {
+      (p.ai.length ? '<div class="blk"><h3>' + esc(L.helps) + '</h3><ul>' + p.ai.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
+      (p.sci ? '<div class="blk"><h3>' + esc(L.science) + '</h3><p class="sci">' + esc(p.sci) + '</p></div>' : '') +
+      (p.uses.length ? '<div class="blk"><h3>' + esc(L.uses) + '</h3><div class="uses">' + p.uses.map(function (u) {
         return '<a href="' + esc(u.href) + '"' + (u.ext ? ' target="_blank" rel="noopener"' : '') + (u.filter ? ' data-goto="' + esc(p.key) + '"' : '') + '>' + esc(u.label) + (u.ext ? ' ↗' : ' →') + '</a>';
       }).join('') + '</div></div>' : '') +
       (parts.length > 1 ? '<button class="btn ghost nextp" type="button" data-next="' + esc(nx.key) + '">' + esc(L.next) + ' ' + esc(nx.name) + ' →</button>' : '');
@@ -53,7 +53,11 @@
       if (!a) return;
       e.preventDefault();
       setPart(a.dataset.goto);
-      document.getElementById('tl-library').scrollIntoView();
+      /* Move keyboard focus along with the scroll, so keyboard and screen reader users land in the library. */
+      var libSec = document.getElementById('tl-library');
+      libSec.scrollIntoView();
+      if (!libSec.hasAttribute('tabindex')) libSec.setAttribute('tabindex', '-1');
+      libSec.focus({ preventScroll: true });
     });
     showNode(parts[0].key);
   }
@@ -62,7 +66,12 @@
   function showVs(i) {
     var v = D.comparisons[i];
     if (!v) return;
-    document.querySelectorAll('.vs-tab').forEach(function (t) { t.setAttribute('aria-selected', +t.dataset.vs === i ? 'true' : 'false'); });
+    document.querySelectorAll('.vs-tab').forEach(function (t) {
+      var on = +t.dataset.vs === i;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (on) { var pn = document.getElementById('vs-panel'); if (pn) pn.setAttribute('aria-labelledby', t.id); }
+    });
     document.getElementById('vsq').textContent = v.q;
     document.getElementById('vsa').innerHTML = v.a;
     document.getElementById('vsaw').textContent = v.aw;
@@ -70,6 +79,21 @@
     document.getElementById('vsbw').textContent = v.bw;
   }
   document.querySelectorAll('.vs-tab').forEach(function (t) { t.addEventListener('click', function () { showVs(+t.dataset.vs); }); });
+  /* Arrow keys, Home and End move between the example tabs, as screen reader users expect for tabs. */
+  var vsList = document.querySelector('.vs-tabs');
+  if (vsList) {
+    vsList.addEventListener('keydown', function (e) {
+      var tabs = Array.prototype.slice.call(vsList.querySelectorAll('.vs-tab'));
+      var cur = tabs.indexOf(document.activeElement);
+      if (cur < 0) return;
+      var next = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      next = (next + tabs.length) % tabs.length;
+      showVs(+tabs[next].dataset.vs);
+      tabs[next].focus();
+    });
+  }
   showVs(0);
 
   /* ---- copy helper ---- */
@@ -100,7 +124,7 @@
     lib.innerHTML = rows.length ? rows.map(function (x) {
       var idx = D.library.indexOf(x);
       var skill = x.t === 'skill';
-      var inner = skill ? '<ol>' + x.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' : '<pre>' + esc(x.body) + '</pre>';
+      var inner = skill ? '<ol>' + x.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' : '<pre tabindex="0" role="region" aria-label="' + esc(x.h) + '">' + esc(x.body) + '</pre>';
       var part = byKey[x.n];
       return '<div class="item' + (skill ? ' skill' : '') + '"><div class="meta"><span class="ty">' + esc(skill ? L.skillType : L.promptType) + '</span>' +
         (part ? '<span class="nd">' + esc(part.name) + '</span>' : '') + '</div><h3>' + esc(x.h) + '</h3><p>' + esc(x.d) + '</p>' + inner +
