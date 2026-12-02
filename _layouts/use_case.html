@@ -3,5 +3,9 @@ layout: default
 ---
 {%- comment -%}
   One Digital Education Council use case, reproduced as published. The page's HTML is the file in _use_cases/.
+  The visually hidden level-1 heading names the page it belongs to, so screen reader users get a
+  complete heading outline; the use case's own title follows as its level-2 heading.
 {%- endcomment -%}
+{%- assign hub = site.pages | where: "page_id", page.nav_page | first -%}
+<h1 class="vh">{{ hub.browser_title | default: hub.title | sk_plain | escape }}</h1>
 {{ content }}
