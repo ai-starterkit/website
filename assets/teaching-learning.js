@@ -100,7 +100,7 @@
     lib.innerHTML = rows.length ? rows.map(function (x) {
       var idx = D.library.indexOf(x);
       var skill = x.t === 'skill';
-      var inner = skill ? '<ol>' + x.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' : '<pre>' + esc(x.body) + '</pre>';
+      var inner = skill ? '<ol>' + x.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' : '<pre tabindex="0" role="region" aria-label="' + esc(x.h) + '">' + esc(x.body) + '</pre>';
       var part = byKey[x.n];
       return '<div class="item' + (skill ? ' skill' : '') + '"><div class="meta"><span class="ty">' + esc(skill ? L.skillType : L.promptType) + '</span>' +
         (part ? '<span class="nd">' + esc(part.name) + '</span>' : '') + '</div><h3>' + esc(x.h) + '</h3><p>' + esc(x.d) + '</p>' + inner +
