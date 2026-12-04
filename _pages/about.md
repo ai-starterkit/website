@@ -30,7 +30,7 @@ sections:
     heading: How it started
     items:
       - title: Summer 2025
-        text: "The idea starts at UNITE in Atlanta: an \"AI in a Box\" to help colleges figure out how AI can work for them."
+        text: "The idea starts at a small Axim Collaborative convening on expanding access to AI at broad-access institutions. Leaders from higher education, industry, philanthropy, and nonprofits point to shared resources that make it easier to get started."
       - title: Fall 2025
         text: Conversations with institutions, partner organizations, and funders build support for the idea and lead to the first grants.
       - title: Spring 2026
