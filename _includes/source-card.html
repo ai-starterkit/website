@@ -6,5 +6,6 @@
   <h3>{{ c.title | sk_md }}</h3>
   {%- if c.publisher %}<span class="pub">{{ c.publisher | sk_md }}</span>{% endif -%}
   {{ c.content | strip | sk_links }}
+  {%- if c.note %}<span class="note">{{ c.note | sk_md }}</span>{% endif -%}
   {%- if c.license %}<span class="acc">{{ c.license | sk_md }}</span>{% endif -%}
   <span class="go">{{ c.button | default: include.button | sk_md }}</span></a>

@@ -1,6 +1,8 @@
 ---
 title: University of North Carolina System Office
-kicker: Use case
+kicker: Use case · UNC System Office
+headline: From scattered early adoption to a plan tied to student success
+summary: Where they started, what changed, and what comes next.
 ---
 
 ## Where they started

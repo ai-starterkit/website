@@ -22,7 +22,7 @@ To undo a merged change, open its pull request and select "Revert"; that opens a
 | Teaching & Learning model, task cards and comparison | `_data/teaching_learning.yml` |
 | A Prompt & Skill Library entry | `_library/<entry>.md` |
 | Menu labels, footer, contact form labels and topics | `_data/site.yml` |
-| The UNC System Office case study | `_case_studies/unc.md` |
+| The UNC System Office case study (`headline` and `summary` show on its card) | `_case_studies/unc.md` |
 | An image or logo | `assets/img/` (Add file > Upload files) |
 
 The page files are `home`, `readiness` (AI Maturity Assessment), `policy`, `architecture`, `teaching-learning`, `ai-in-practice`, `about` and `contact` (Get Involved). The Digital Education Council use cases are reproduced as published; ask a maintainer about those.
@@ -55,7 +55,7 @@ A fillable self-assessment on strategy and governance, technology and data, work
 teaching and learning, and ethics.
 ```
 
-The description goes below the second `---`. To add a card, copy an existing card file, give the copy a new file name and change its fields. Optional fields: `button` (instead of the section's default label), `part_tag` (Teaching & Learning only) and `show`.
+The description goes below the second `---`. To add a card, copy an existing card file, give the copy a new file name and change its fields. Optional fields: `button` (instead of the section's default label), `note` (a highlighted line on the card), `part_tag` (Teaching & Learning only) and `show`.
 
 ### A page
 
@@ -68,12 +68,12 @@ A page file has a `browser_title`, a search engine `description`, and `sections`
 | `cards` | A set of cards | `heading`, `subheading`, `body`, `style`, and `items` for the card styles below |
 | `cta` | A call to action box | `kicker`, `heading`, `body`, `button`, `link`, `points`; `style: join`, `band` or `panel` |
 | `bot` | A bot and its button | `heading`, `credit`, `body`, `steps`, `outputs_heading`, `outputs`, `button`, `link` |
-| `callout` | A highlighted question to readers | `label`, `heading`, `body` |
+| `callout` | A highlighted question to readers | `label`, `heading`, `body`, `buttons` (each with a `label` and a `link`) |
 | `form` | The contact form (words in `_data/site.yml`) | none |
 
 Card styles: `kit` (home), `criteria` and `timeline` (About), `split` (AI Advising), `learn` and `resource` (Teaching & Learning), `community` (Get Involved) list their cards under `items`. A `community` card takes `new_tab: true` to open its link in a new tab and `plain: true` for a neutral card in place of the highlighted one. The `source`, `context` and `resource` styles show the resource cards from `_resources/` whose `page` and `section` match.
 
-A few sections belong to one page and draw on their own files: `license_key` and `case_studies` (AI Maturity Assessment), `examples` (Technology Architecture), `framework`, `try_it` and `library` (Teaching & Learning), `use_cases` (AI in Practice) and `partners` (About). Edit their words in place; ask a maintainer before adding one elsewhere.
+A few sections belong to one page and draw on their own files: `license_key`, `case_studies` and `quadrant` (AI Maturity Assessment), `examples` (Technology Architecture), `framework`, `try_it` and `library` (Teaching & Learning), `use_cases` (AI in Practice) and `partners` (About). Edit their words in place; ask a maintainer before adding one elsewhere. Each case study shows as a card that opens the full story in place (`open_label` and `close_label` name its link), and `cards` add cards beside it, such as an invitation to share a story. The `quadrant` is the readiness and maturity grid beside the hero: its four `quadrants` go in reading order (top left, top right, bottom left, bottom right), each with a `title`, a `where` (its place on the axes, read out to screen readers), a `text` and an `icon` (`rise`, `flag`, `sprout` or `columns`).
 
 ### Teaching & Learning
 

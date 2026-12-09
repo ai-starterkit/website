@@ -40,8 +40,10 @@ sections:
     lists:
       steps: { fields: [title, text], required: [title] }
   callout:
-    fields: [label, heading, body]
+    fields: [label, heading, body, buttons]
     required: [heading]
+    lists:
+      buttons: { fields: [label, link], required: [label, link] }
   cta:
     fields: [kicker, heading, body, button, link, points, style]
     required: [heading, button, style]
@@ -58,9 +60,15 @@ sections:
       examples: { fields: [title, show, tags, diagram, facts], required: [title] }
       cards: { fields: [id, show, tag, heading, body, fields, button, link], required: [heading] }
   case_studies:
-    fields: [heading, subheading, fallback]
+    fields: [heading, subheading, open_label, close_label, fallback, cards]
     lists:
       fallback: { fields: [title, text], required: [title] }
+      cards: { fields: [label, title, text, link_text, link, show], required: [title] }
+  quadrant:   # the readiness and maturity grid, shown beside a hero as one of its parts
+    fields: [label, grid_label, y_axis, x_axis, low, high, intro_title, intro_text, caption, quadrants]
+    required: [grid_label, y_axis, x_axis, low, high, quadrants]
+    lists:
+      quadrants: { fields: [title, where, text, icon, show], required: [title, text, icon] }
   use_cases:
     fields: [heading, subheading]
   partners:
@@ -76,13 +84,13 @@ sections:
 
 # Front matter of the files in each collection.
 resources:
-  fields: [title, page, section, order, tag, publisher, license, link, button, part_tag, show]
+  fields: [title, page, section, order, tag, publisher, license, note, link, button, part_tag, show]
   required: [title, page, section, order]
 library:
   fields: [title, kind, part, order, description, prompt, steps, show]
   required: [title, kind, part, order]
 case_studies:
-  fields: [title, kicker, show]
+  fields: [title, kicker, headline, summary, show]
   required: [title]
 use_cases:
   fields: [title]

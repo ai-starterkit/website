@@ -6,7 +6,7 @@
 {%- if s.style == "plain" -%}
 {{ s.body | sk_md_block }}
 {%- else -%}
-<div class="sec">
+<div class="sec"{% if s.id %} id="{{ page.anchor_prefix }}{{ s.id }}"{% endif %}>
   {%- if s.badge %}<span class="soon-pill">{{ s.badge | sk_md }}</span>{% endif -%}
   {%- include sec-head.html s=s -%}
   {{ s.body | sk_md_block }}

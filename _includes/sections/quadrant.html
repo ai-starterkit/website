@@ -1,0 +1,45 @@
+{%- comment -%}
+  The readiness and maturity grid: two axes and four quadrants. Each quadrant is a button with an
+  icon; selecting one shows what it means underneath, and selecting it again clears it.
+  "quadrants" are listed in reading order: top left, top right, bottom left, bottom right. The
+  vertical axis is y_axis and the horizontal one x_axis, each running from "low" to "high".
+  A quadrant's "where" names its place on the axes, read out to screen readers with its title.
+  icon: rise, flag, sprout or columns. The shading deepens toward the top right on its own.
+{%- endcomment -%}
+{%- assign s = include.s -%}
+{%- assign qs = s.quadrants | where_exp: "x", "x.show != false" -%}
+<figure class="quad"{% if s.id %} id="{{ page.anchor_prefix }}{{ s.id }}"{% endif %}>
+  <div class="quad-box">
+    {%- if s.label %}<div class="quad-bar">{{ s.label | sk_md }}</div>{% endif %}
+    <div class="quad-body">
+      <div class="quad-plot">
+        <div class="quad-y" aria-hidden="true"><span class="lvl">{{ s.high | sk_md }}</span><span class="ax">{{ s.y_axis | sk_md }}</span><span class="lvl">{{ s.low | sk_md }}</span></div>
+        <div class="quad-yline" aria-hidden="true"></div>
+        <div class="quad-grid" role="group" aria-label="{{ s.grid_label | sk_plain | escape }}">
+        {%- for q in qs %}
+          <button type="button" class="quad-q t{{ forloop.index }}" aria-pressed="false" data-q="{{ forloop.index }}">
+            {%- case q.icon -%}
+            {%- when "rise" -%}<svg aria-hidden="true" viewBox="0 0 24 24"><path class="draw" pathLength="1" d="M4 18l6-6 4 4 6-8"/><path class="draw d3" pathLength="1" d="M14 8h6v6"/></svg>
+            {%- when "flag" -%}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 21V4"/><path class="wave" d="M6 4h11l-2.5 4 2.5 4H6"/></svg>
+            {%- when "sprout" -%}<svg aria-hidden="true" viewBox="0 0 24 24"><path class="draw" pathLength="1" d="M12 21v-9"/><path class="grow g1" d="M12 12c0-3.5-2.5-6-7-6 0 3.5 2.5 6 7 6z"/><path class="grow g2" d="M12 10c0-3.5 2.5-6 7-6 0 3.5-2.5 6-7 6z"/></svg>
+            {%- when "columns" -%}<svg aria-hidden="true" viewBox="0 0 24 24"><path class="draw" pathLength="1" d="M3 21h18"/><path class="draw d2" pathLength="1" d="M5 21v-9"/><path class="draw d2" pathLength="1" d="M10 21v-9"/><path class="draw d2" pathLength="1" d="M14 21v-9"/><path class="draw d2" pathLength="1" d="M19 21v-9"/><path class="draw d3" pathLength="1" d="M2.5 9L12 3.5 21.5 9z"/></svg>
+            {%- endcase -%}
+            <span class="quad-name">{{ q.title | sk_md }}</span>{% if q.where %}<span class="vh">, {{ q.where | sk_md }}</span>{% endif %}
+          </button>
+        {%- endfor %}
+        </div>
+        <div></div>
+        <div class="quad-origin" aria-hidden="true"></div>
+        <div class="quad-xline" aria-hidden="true"></div>
+        <div></div>
+        <div></div>
+        <div class="quad-x" aria-hidden="true"><span class="lvl">{{ s.low | sk_md }}</span><span class="ax">{{ s.x_axis | sk_md }}</span><span class="lvl">{{ s.high | sk_md }}</span></div>
+      </div>
+      <div class="quad-out" aria-live="polite"><p class="quad-t">{{ s.intro_title | sk_md }}</p><p class="quad-d">{{ s.intro_text | sk_md }}</p></div>
+      {%- for q in qs %}
+      <div class="quad-info" data-q="{{ forloop.index }}" hidden><p class="quad-t">{{ q.title | sk_md }}</p>{% if q.where %}<p class="quad-w">{{ q.where | sk_md }}</p>{% endif %}<p class="quad-d">{{ q.text | sk_md }}</p></div>
+      {%- endfor %}
+    </div>
+  </div>
+  {%- if s.caption %}<figcaption>{{ s.caption | sk_md }}</figcaption>{% endif %}
+</figure>

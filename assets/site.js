@@ -28,3 +28,20 @@ if (form) {
     document.getElementById('cf-msgout').textContent = form.dataset.done;
   });
 }
+
+// Readiness and maturity grid: selecting a quadrant shows what it means underneath; selecting it
+// again clears it and brings back the introduction.
+document.querySelectorAll('.quad').forEach(function (fig) {
+  var out = fig.querySelector('.quad-out');
+  var intro = out.innerHTML;
+  var buttons = Array.prototype.slice.call(fig.querySelectorAll('.quad-q'));
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      buttons.forEach(function (o) { o.setAttribute('aria-pressed', 'false'); });
+      var info = on ? fig.querySelector('.quad-info[data-q="' + b.dataset.q + '"]') : null;
+      if (info) b.setAttribute('aria-pressed', 'true');
+      out.innerHTML = info ? info.innerHTML : intro;
+    });
+  });
+});
