@@ -303,18 +303,17 @@ a.card.uc.share:hover{background:var(--plum-hover);border-color:var(--plum)}
 .callout p{font-size:14.5px;color:var(--fg)}
 
 /* Readiness: license key and context card */
-.lic{border:1px solid var(--rule);border-radius:8px;background:var(--card);padding:12px 16px;display:flex;flex-direction:column;gap:6px}
-.lic .lbl{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.lic p{font-size:13.5px;color:var(--muted)}
-.lic dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 18px}
-@media (max-width:900px){.lic dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.lic dl{grid-template-columns:1fr}}
-.lic dl div{display:flex;gap:8px;align-items:baseline;font-size:13.5px;min-width:0}
-.lic dl div.wide{grid-column:1/-1;flex-wrap:wrap;gap:2px 8px}
-.lic dt{font-family:var(--f-mono);font-weight:600;color:var(--green);flex:none;min-width:2.4em}
-.lic .wide dt{font-family:var(--f-body);font-weight:700;color:var(--fg)}
-.lic dd{margin:0;color:var(--fg)}
+.lic{border-top:1px solid var(--rule);padding-top:10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:12.5px;color:var(--muted)}
+.lic .lbl{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.site .lic p{font-size:12.5px;color:var(--muted);margin:0}
+.lic dl{margin:0;display:flex;flex-wrap:wrap;gap:4px 14px}
+.lic dl div{display:flex;gap:5px;align-items:baseline;min-width:0}
+.lic dt{font-family:var(--f-mono);font-weight:600;color:var(--muted)}
+.lic .wide dt{font-family:var(--f-body)}
+.lic dd{margin:0;color:var(--muted)}
 .ctx{display:flex;flex-direction:column;gap:8px;max-width:36rem}
+.site .ctx-h{font-family:var(--f-head);font-weight:500;font-size:22px;line-height:1.2;color:var(--deep);margin:6px 0 0}
+.site .ctx-sub{font-size:14.5px;color:var(--muted);margin:0 0 4px}
 
 /* Home: six area cards in three columns; the coming-soon card is dashed and lavender */
 .kit{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -507,10 +506,13 @@ ul.plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px;f
 .quad-out .quad-t{font-family:var(--f-head);font-style:italic;font-size:19px;color:var(--green)}
 .quad-out .quad-w{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:2px}
 .quad-out .quad-d{font-size:14px;margin-top:2px}
+.site .quad-foot{margin:0;max-width:none;border-top:1px solid var(--rule);padding:7px 18px 8px;font-size:12px;line-height:1.5;color:var(--muted)}
+.site .quad-foot a{color:var(--muted);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:2px}
+.site .quad-foot a:hover{color:var(--green);text-decoration-color:currentColor}
 .quad figcaption{font-size:14px;color:var(--muted)}
 .quad figcaption a{font-weight:700;color:var(--green);text-decoration:none}
 .quad figcaption a:hover{text-decoration:underline}
-@media (max-width:620px){.quad-body{padding:14px 12px 12px}.quad-q{min-height:96px;padding:12px 8px}.quad-name{font-size:17px}.quad-q svg{width:30px;height:30px}}
+@media (max-width:620px){.site .quad-foot{padding:7px 12px 8px}.quad-body{padding:14px 12px 12px}.quad-q{min-height:96px;padding:12px 8px}.quad-name{font-size:17px}.quad-q svg{width:30px;height:30px}}
 @media (prefers-reduced-motion: no-preference){
   .quad-q{transition:background-color .15s,border-color .15s,box-shadow .15s,color .15s}
   .quad-q:hover .draw,.quad-q:focus-visible .draw{stroke-dasharray:1;animation:qdraw .9s ease-out both}
@@ -563,3 +565,21 @@ a.cs-more:hover{border-color:var(--fill)}
 .gate .btn{align-self:flex-start;cursor:pointer}
 .gate .btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .gate-err{font-weight:600;min-height:1.5em}
+
+/* ---------- A small, muted note under the section before it (text section, style: note) ---------- */
+.sec-note{margin-top:-18px;max-width:900px}
+.site .sec-note p{font-size:13.5px;line-height:1.55;color:var(--muted);margin:0;max-width:none}
+.sec-note strong{color:var(--fg);font-weight:600}
+@media (max-width:620px){.sec-note{margin-top:-12px}}
+
+/* ---------- Main sections (group): a large heading, with smaller sections underneath ---------- */
+.grp{display:flex;flex-direction:column;gap:30px;border-top:1px solid var(--rule);padding-top:26px;margin-top:10px}
+.grp-head{display:flex;flex-direction:column;gap:6px}
+.site .grp-head h2{font-size:32px;line-height:1.12;font-weight:500;color:var(--deep)}
+.site .grp-sub{font-size:16px;color:var(--muted);margin:0}
+.site .sub-h{font-size:22px;line-height:1.2}
+.sec > .sub-h + .sub{margin-top:-6px}
+@media (max-width:620px){.grp{gap:24px;padding-top:20px}.site .grp-head h2{font-size:26px}.site .sub-h{font-size:19px}}
+.site .grp h4{font-size:19px;color:var(--fg)}
+.grp .usecase h4{font-size:24px;margin:0 0 10px}
+@media (max-width:620px){.site .grp h4{font-size:17px}}
