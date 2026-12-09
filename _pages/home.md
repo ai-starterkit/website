@@ -42,6 +42,10 @@ sections:
         text: Use cases from the Digital Education Council showing how institutions are putting AI to work.
         button: Open →
         link: ai-in-practice
+      - title: Get Involved
+        text: Join an initiative, share what's working at your institution, or suggest a resource.
+        button: Open →
+        link: contact
   - type: text
     id: who-its-for
     heading: Who It’s For

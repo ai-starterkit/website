@@ -69,7 +69,6 @@ A page file has a `browser_title`, a search engine `description`, and `sections`
 | `cta` | A call to action box | `kicker`, `heading`, `body`, `button`, `link`, `points`; `style: join`, `band` or `panel` |
 | `bot` | A bot and its button | `heading`, `credit`, `body`, `steps`, `outputs_heading`, `outputs`, `button`, `link` |
 | `callout` | A highlighted question to readers | `label`, `heading`, `body` |
-| `vote` | Topic cards with vote buttons, an "Other" card with a text box, and a send button | `heading`, `subheading`, `max` (how many a visitor can pick), `options` (each with `id`, `title`, `text`), `other_title`, `other_text`, `other_placeholder`, `vote_label`, `voted_label`, `count_label` (`{n}` and `{max}` are filled in), `button`, `email_subject`, `email_intro`, `after_sending` |
 | `form` | The contact form (words in `_data/site.yml`) | none |
 
 Card styles: `kit` (home), `criteria` and `timeline` (About), `split` (AI Advising), `learn` and `resource` (Teaching & Learning), `community` (Get Involved) list their cards under `items`. A `community` card takes `new_tab: true` to open its link in a new tab and `plain: true` for a neutral card in place of the highlighted one. The `source`, `context` and `resource` styles show the resource cards from `_resources/` whose `page` and `section` match.
