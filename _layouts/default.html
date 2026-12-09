@@ -16,18 +16,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {%- assign gate = site_words.password_gate -%}
+{%- capture v %}?v={{ site.time | date: "%Y%m%d%H%M%S" }}{% endcapture -%}
 {% if site.noindex or gate.password_hash %}<meta name="robots" content="noindex">
 {% endif %}{% if gate.password_hash %}<script>if(!/(^|; )sk_gate=1(;|$)/.test(document.cookie))document.documentElement.classList.add('gated')</script>
+<style>html.gated body>.site{display:none}html:not(.gated) .gate{display:none}</style>
 {% endif %}<title>{{ title | escape }}</title>
 <meta name="description" content="{{ info.description | sk_plain | escape }}">
 <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
-<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
-<link rel="stylesheet" href="{{ '/assets/layout.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}{{ v }}">
+<link rel="stylesheet" href="{{ '/assets/layout.css' | relative_url }}{{ v }}">
 {%- if teaching %}
-<link rel="stylesheet" href="{{ '/assets/teaching-learning.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/teaching-learning.css' | relative_url }}{{ v }}">
 {%- endif %}
 </head>
 <body>
@@ -56,9 +58,9 @@
 </main>
 <footer class="s-foot"><span>{{ site_words.name | sk_md }}</span><span>{{ site_words.footer.text | sk_md }} · <a href="{{ site_words.footer.link | sk_link }}">{{ site_words.footer.link_text | sk_md }}</a></span></footer>
 </div>
-<script src="{{ '/assets/site.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/site.js' | relative_url }}{{ v }}" defer></script>
 {%- if teaching %}
-<script src="{{ '/assets/teaching-learning.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/teaching-learning.js' | relative_url }}{{ v }}" defer></script>
 {%- endif %}
 </body>
 </html>
