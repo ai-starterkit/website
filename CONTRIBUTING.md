@@ -68,6 +68,7 @@ A page file has a `browser_title`, a search engine `description`, and `sections`
 | Type | What it shows | Main fields |
 |---|---|---|
 | `hero` | The top of the page | `kicker`, `badge`, `heading`, `lead`, `body`; also `credit`, `share_label`, `share_text`, `box_label`, `box_text` |
+| `group` | A main section: a large heading and a one-line intro, with its smaller sections listed under `parts` (their headings show one level down) | `kicker`, `heading`, `body`, `parts` |
 | `text` | A heading and paragraphs | `heading`, `subheading`, `badge`, `body`, `points` (a bulleted list), `source`, `link_text`, `link`; `style: plain` for paragraphs without a box, `style: note` for a small, muted note under the section before it |
 | `cards` | A set of cards | `heading`, `subheading`, `body`, `style`, and `items` for the card styles below |
 | `cta` | A call to action box | `kicker`, `heading`, `body`, `button`, `link`, `points`; `style: join`, `band` or `panel` |

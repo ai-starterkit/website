@@ -19,6 +19,9 @@ sections:
   hero:
     fields: [kicker, badge, heading, lead, body, credit, share_label, share_text, on_this_page_label, box_label, box_text, parts]
     required: [heading]
+  group:   # a main section: a large heading and intro, with its smaller sections in "parts"
+    fields: [kicker, heading, body, parts]
+    required: [heading, parts]
   text:
     fields: [heading, subheading, badge, body, points, source, link_text, link, style]
     styles: [plain, note]
