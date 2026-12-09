@@ -64,7 +64,10 @@ sections:
   - type: text
     id: principles
     style: note
-    body: "**Neutral by design.** The Starter Kit team built one of these assessments, and it sits alongside the others as one option among many. **A short, trusted list.** We list a small set of trusted tools so you can choose quickly. The list was last reviewed in November 2026."
+    body: |
+      **Neutral by design.** The Starter Kit team built one of these assessments, and it sits alongside the others as one option among many.
+
+      **A short, trusted list.** We list a small set of trusted tools so you can choose quickly. The list was last reviewed in November 2026.
   - type: cards
     id: assess-overall
     style: source
