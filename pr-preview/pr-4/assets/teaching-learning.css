@@ -1,8 +1,5 @@
 /* Teaching & Learning page (v2, 19 October 2026): framework model, real tasks, Prompt & Skill Library.
    Loaded on that page only; its .share rule would otherwise restyle the AI in Practice share card. */
-.jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.jump a{font-size:13.5px;font-weight:600;text-decoration:none;color:var(--green);border:1px solid var(--rule);border-radius:999px;padding:4px 12px;background:var(--card)}
-.jump a:hover{border-color:var(--deep);background:var(--hover)}
 .sec h2 + .sub{margin-top:-4px}
 .sec{scroll-margin-top:12px}
 .share{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;font-size:14.5px;border-left:3px solid var(--plum);padding:2px 0 2px 12px;max-width:62ch}
