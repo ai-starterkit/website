@@ -27,7 +27,7 @@ sections:
         button: Open →
         link: readiness
       - title: Policy
-        text: Create and refine your institution’s AI policy with a Policy Bot that draws on what peer institutions have already adopted.
+        text: Create and refine your institution’s AI policy with resources and a Policy Agent that draw on what peer institutions have already adopted.
         button: Open →
         link: policy
       - title: Technology Architecture
