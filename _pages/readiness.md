@@ -67,7 +67,17 @@ sections:
     body: |
       **Neutral by design.** The Starter Kit team built one of these assessments, and it sits alongside the others as one option among many.
 
-      **A short, trusted list.** We list a small set of trusted tools so you can choose quickly. The list was last reviewed in November 2026.
+      **A short, trusted list.** The AI Maturity Assessment working group chooses a small set of tools with broad-access institutions in mind, so you can choose quickly. Each card names its publisher, license and year. Last reviewed November 2026.
+
+      **More on the way.** Partners including UNCF, Ed Advancement and SRI are developing further assessments, which we will add as they become available.
+  - type: text
+    id: what-to-do-first
+    heading: Before you start
+    points:
+      - Start with what you want to improve for students and how you will measure success, including when you are improving operations behind the scenes.
+      - Involve colleagues across campus, with support from your leadership, and keep in mind that people in different roles may need different preparation.
+      - Check whether you can access reliable data securely and connect the systems you need.
+      - Finish with concrete next steps, whether you can begin a project now or need to address gaps first.
   - type: cards
     id: assess-overall
     style: source
@@ -98,9 +108,21 @@ sections:
         heading: Background reading before you assess
         subheading: Research on AI readiness across HBCUs, and one university's statement of AI principles, to read alongside an assessment.
         button: Visit ↗
+  - type: text
+    id: specific-area-or-project
+    heading: Examine a specific area or project
+    on_this_page: "3 · Focus on one area"
+    body: "You may already know where you might use AI and want a closer look at what it would take, such as how prepared instructors are to use AI in their courses, or whether a proposed project needs AI at all. These resources support focused reviews like these, starting with how one university chose an AI platform."
+  - type: cards
+    id: choosing-a-platform
+    style: source
+    columns: 2
+    heading: Choosing an AI platform
+    subheading: How the University of New Mexico evaluated vendors, shared for other institutions to adapt.
+    button: Download ↗
   - type: case_studies
     id: case-studies
-    on_this_page: "3 · Learn from peers"
+    on_this_page: "4 · Learn from peers"
     heading: Who has already done it?
     subheading: Institutions in the AI Starter Kit Implementation Pilot are completing a readiness assessment this winter, and we will share what they learn here. In the meantime, see how one system office got started.
     open_label: Read the use case ↓
@@ -119,7 +141,7 @@ sections:
         link: "#input-from-the-group"
   - type: callout
     id: input-from-the-group
-    on_this_page: "4 · Suggest and share"
+    on_this_page: "5 · Suggest and share"
     label: Help us improve this page
     heading: Know an assessment we missed, or an institution that used one well?
     body: Your suggestions shape the next update. If a colleague is working on AI strategy, send them this page too.
@@ -128,29 +150,6 @@ sections:
         link: contact
       - label: Share a case study
         link: contact
-  - type: text
-    id: what-to-do-first
-    heading: What should I do first?
-    points:
-      - Start with what you want to improve for students and how you will measure success, including when you are improving operations behind the scenes.
-      - Involve colleagues across campus, with support from your leadership, and keep in mind that people in different roles may need different preparation.
-      - Check whether you can access reliable data securely and connect the systems you need.
-      - Finish with concrete next steps, whether you can begin a project now or need to address gaps first.
-  - type: text
-    id: specific-area-or-project
-    heading: Examine a specific area or project
-    body: "You may already know where you might use AI and want a closer look at what it would take. In teaching and learning, for example, you could check how prepared instructors are to use AI in their courses and what support they still need. You could also add a readiness check to your project management office's approval process: does the proposed project need AI, and what must be in place before it goes ahead? This section collects resources for these focused reviews, starting with how one university chose an AI platform."
-  - type: cards
-    id: choosing-a-platform
-    style: source
-    columns: 2
-    heading: Choosing an AI platform
-    subheading: How the University of New Mexico evaluated vendors, shared for other institutions to adapt.
-    button: Download ↗
-  - type: text
-    id: trust
-    heading: Can I trust this?
-    body: Every assessment here is openly accessible, and each card names its publisher, license and year. The AI Maturity Assessment working group chooses them with broad-access institutions in mind. Partners including UNCF, Ed Advancement and SRI are developing further assessments, which we will add as they become available. Last reviewed November 2026.
   - type: cta
     id: join
     style: join
