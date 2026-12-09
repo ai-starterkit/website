@@ -570,3 +570,15 @@ html:not(.gated) .gate{display:none}
 .site .sec-note p{font-size:13.5px;line-height:1.55;color:var(--muted);margin:0;max-width:none}
 .sec-note strong{color:var(--fg);font-weight:600}
 @media (max-width:620px){.sec-note{margin-top:-12px}}
+
+/* ---------- Main sections (group): a large heading, with smaller sections underneath ---------- */
+.grp{display:flex;flex-direction:column;gap:30px;border-top:1px solid var(--rule);padding-top:26px;margin-top:10px}
+.grp-head{display:flex;flex-direction:column;gap:6px}
+.site .grp-head h2{font-size:32px;line-height:1.12;font-weight:500;color:var(--deep)}
+.site .grp-sub{font-size:16px;color:var(--muted);margin:0}
+.site .sub-h{font-size:22px;line-height:1.2}
+.sec > .sub-h + .sub{margin-top:-6px}
+@media (max-width:620px){.grp{gap:24px;padding-top:20px}.site .grp-head h2{font-size:26px}.site .sub-h{font-size:19px}}
+.site .grp h4{font-size:19px;color:var(--fg)}
+.grp .usecase h4{font-size:24px;margin:0 0 10px}
+@media (max-width:620px){.site .grp h4{font-size:17px}}
