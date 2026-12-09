@@ -1,2 +1,3 @@
-{%- if include.s.heading %}<h2>{{ include.s.heading | sk_md }}</h2>{% endif -%}
+{%- comment -%} A section's heading and subheading. Inside a group (a main section), the heading shows one level down. {%- endcomment -%}
+{%- if include.s.heading %}{% if sk_in_group %}<h3 class="sub-h">{{ include.s.heading | sk_md }}</h3>{% else %}<h2>{{ include.s.heading | sk_md }}</h2>{% endif %}{% endif -%}
 {%- if include.s.subheading %}<p class="sub">{{ include.s.subheading | sk_md }}</p>{% endif -%}

@@ -1,8 +1,9 @@
 {%- comment -%}
   Renders one section of a page with the template for its type. "show: false" hides it.
   Section templates read include.s and render any "parts" last, so a nested section cannot
-  disturb its parent's variables.
+  disturb its parent's variables. "hx" is the level for card titles: h3, or h4 inside a group.
 {%- endcomment -%}
 {%- unless include.s.show == false -%}
+{%- if sk_in_group %}{% assign hx = "h4" %}{% else %}{% assign hx = "h3" %}{% endif -%}
 {%- include sections/{{ include.s.type }}.html s=include.s -%}
 {%- endunless -%}

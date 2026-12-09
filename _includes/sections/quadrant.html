@@ -5,6 +5,7 @@
   vertical axis is y_axis and the horizontal one x_axis, each running from "low" to "high".
   A quadrant's "where" names its place on the axes, read out to screen readers with its title.
   icon: rise, flag, sprout or columns. The shading deepens toward the top right on its own.
+  "footnote" is an optional line along the bottom of the box that stays whatever is selected.
 {%- endcomment -%}
 {%- assign s = include.s -%}
 {%- assign qs = s.quadrants | where_exp: "x", "x.show != false" -%}
@@ -40,6 +41,7 @@
       <div class="quad-info" data-q="{{ forloop.index }}" hidden><p class="quad-t">{{ q.title | sk_md }}</p>{% if q.where %}<p class="quad-w">{{ q.where | sk_md }}</p>{% endif %}<p class="quad-d">{{ q.text | sk_md }}</p></div>
       {%- endfor %}
     </div>
+    {%- if s.footnote %}<p class="quad-foot">{{ s.footnote | sk_md }}</p>{% endif %}
   </div>
   {%- if s.caption %}<figcaption>{{ s.caption | sk_md }}</figcaption>{% endif %}
 </figure>

@@ -1,0 +1,15 @@
+{%- comment -%}
+  A main section: a large heading with an optional one-line intro, and its smaller sections in
+  "parts" underneath. The parts' headings show one level down. Give the group "on_this_page" to
+  list it among the hero's "On this page" links.
+{%- endcomment -%}
+{%- assign g = include.s -%}
+{%- assign g_id = g.id | prepend: page.anchor_prefix -%}
+<section class="grp" id="{{ g_id }}" aria-labelledby="{{ g_id }}-h">
+  <div class="grp-head">{% if g.kicker %}<span class="kick">{{ g.kicker | sk_md }}</span>{% endif %}<h2 id="{{ g_id }}-h">{{ g.heading | sk_md }}</h2>{% if g.body %}<p class="grp-sub">{{ g.body | sk_md }}</p>{% endif %}</div>
+  {%- assign sk_in_group = true -%}
+  {%- for p in g.parts %}
+  {% include section.html s=p %}
+  {%- endfor -%}
+  {%- assign sk_in_group = false %}
+</section>

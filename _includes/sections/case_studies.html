@@ -20,7 +20,7 @@
         <span class="go"><span class="open">{{ s.open_label | default: "Read the case study ↓" | sk_md }}</span><span class="shut">{{ s.close_label | default: "Hide the case study ↑" | sk_md }}</span></span>
       </summary>
       <article class="usecase" aria-labelledby="{{ cs_id }}">
-        <h3 id="{{ cs_id }}">{{ cs.title | sk_md }}</h3>
+        <{{ hx | default: "h3" }} id="{{ cs_id }}">{{ cs.title | sk_md }}</{{ hx | default: "h3" }}>
         <div class="uc-parts">
 {{ cs.content | sk_case_parts | sk_links }}
         </div>

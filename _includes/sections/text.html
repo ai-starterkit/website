@@ -1,10 +1,13 @@
 {%- comment -%}
   A heading with paragraphs, and optionally a badge, a bulleted list (points), a source note and a
-  "more" link. style: plain shows the paragraphs alone, without a section box.
+  "more" link. style: plain shows the paragraphs alone, without a section box; style: note shows them
+  as a small, muted note tucked under the section before it.
 {%- endcomment -%}
 {%- assign s = include.s -%}
 {%- if s.style == "plain" -%}
 {{ s.body | sk_md_block }}
+{%- elsif s.style == "note" -%}
+<div class="sec-note"{% if s.id %} id="{{ page.anchor_prefix }}{{ s.id }}"{% endif %}>{{ s.body | sk_md_block }}</div>
 {%- else -%}
 <div class="sec"{% if s.id %} id="{{ page.anchor_prefix }}{{ s.id }}"{% endif %}>
   {%- if s.badge %}<span class="soon-pill">{{ s.badge | sk_md }}</span>{% endif -%}
