@@ -45,3 +45,27 @@ document.querySelectorAll('.quad').forEach(function (fig) {
     });
   });
 });
+
+// Password screen until launch: a matching password (compared as a SHA-256 hash, in lower case)
+// sets a cookie for this browser session, so every page and tab opens without asking again.
+var gateForm = document.getElementById('gate-form');
+if (gateForm) {
+  gateForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var input = document.getElementById('gate-pw');
+    var err = document.getElementById('gate-err');
+    var bytes = new TextEncoder().encode(input.value.trim().toLowerCase());
+    crypto.subtle.digest('SHA-256', bytes).then(function (d) {
+      var hex = Array.prototype.map.call(new Uint8Array(d), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+      if (hex === gateForm.dataset.hash) {
+        document.cookie = 'sk_gate=1; path=/; SameSite=Lax; Secure';
+        document.documentElement.classList.remove('gated');
+        var main = document.getElementById('main');
+        if (main) { main.setAttribute('tabindex', '-1'); main.focus(); }
+      } else {
+        err.textContent = err.dataset.msg;
+        input.select();
+      }
+    });
+  });
+}

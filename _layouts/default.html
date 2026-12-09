@@ -15,7 +15,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-{% if site.noindex %}<meta name="robots" content="noindex">
+{%- assign gate = site_words.password_gate -%}
+{% if site.noindex or gate.password_hash %}<meta name="robots" content="noindex">
+{% endif %}{% if gate.password_hash %}<script>if(!/(^|; )sk_gate=1(;|$)/.test(document.cookie))document.documentElement.classList.add('gated')</script>
 {% endif %}<title>{{ title | escape }}</title>
 <meta name="description" content="{{ info.description | sk_plain | escape }}">
 <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
@@ -29,6 +31,19 @@
 {%- endif %}
 </head>
 <body>
+{%- if gate.password_hash %}
+<div class="gate">
+  <form class="gate-box" id="gate-form" data-hash="{{ gate.password_hash | escape }}">
+    <span class="gate-name"><img src="{{ '/assets/logo-icon.svg' | relative_url }}" alt="" width="16" height="25">{{ site_words.name | sk_md }}</span>
+    <h1>{{ gate.heading | sk_md }}</h1>
+    <p>{{ gate.text | sk_md }}</p>
+    <label for="gate-pw">{{ gate.label | sk_md }}</label>
+    <input id="gate-pw" type="password" autocomplete="current-password" autofocus required>
+    <button class="btn" type="submit">{{ gate.button | sk_md }}</button>
+    <p class="gate-err" id="gate-err" aria-live="polite" data-msg="{{ gate.error | sk_plain | escape }}"></p>
+  </form>
+</div>
+{%- endif %}
 <div class="site">
 <a class="skip" href="#main">Skip to content</a>
 <header class="s-head"><a class="brand" href="{{ 'home' | sk_link }}"><img src="{{ '/assets/logo-icon.svg' | relative_url }}" alt="" width="22" height="34">{{ site_words.name | sk_md }}</a><nav class="s-nav" aria-label="Site pages">

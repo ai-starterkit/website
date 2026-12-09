@@ -38,6 +38,10 @@ The part between the two `---` lines at the top of a file is a list of named fie
 - **Hiding keeps the text.** `show: false` takes a section, card or entry off the site without deleting it. Remove the line, or set it to `true`, to show it again.
 - **Everything here is public.** The files, the pull requests and their comments, the preview links and the website can all be seen by anyone. Keep internal notes and open questions in email or AXIM's own channels.
 
+### The password screen
+
+Until launch, a password screen sits in front of every page, including previews. It keeps casual visitors and search engines out; it is not real security, since this repository and its files are public. The words are under `password_gate` in `_data/site.yml`. To remove the screen, delete that whole block. To change the password, ask a maintainer: the file holds only a fingerprint of it (`printf '%s' 'new password' | sha256sum`, in lower case), never the password itself.
+
 ### A resource card
 
 ```yaml

@@ -98,8 +98,9 @@ use_cases:
 
 # _data files.
 site:
-  fields: [name, footer, menu, contact_form]
+  fields: [name, password_gate, footer, menu, contact_form]
   required: [name, footer, menu, contact_form]
+  password_gate: [password_hash, heading, text, label, button, error]
   footer: [text, link_text, link]
   menu: [page, label]
   contact_form: [send_to, name_label, email_label, institution_label, topic_label, message_label, contact_checkbox, updates_checkbox, button, after_sending, topics]

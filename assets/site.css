@@ -550,3 +550,18 @@ a.cs-more:hover{border-color:var(--fill)}
 .jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .jump a{font-size:13.5px;font-weight:600;text-decoration:none;color:var(--green);border:1px solid var(--rule);border-radius:999px;padding:4px 12px;background:var(--card)}
 .jump a:hover{border-color:var(--deep);background:var(--hover)}
+
+/* ---------- Password screen in front of every page until launch (_data/site.yml password_gate) ---------- */
+html.gated body > .site{display:none}
+html:not(.gated) .gate{display:none}
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--desk)}
+.gate-box{width:100%;max-width:440px;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.gate-name{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:14px;color:var(--logo-text)}
+.gate h1{font-family:var(--f-head);font-weight:500;font-size:28px;line-height:1.15;color:var(--deep);margin:4px 0 0}
+.gate p{margin:0;font-size:15px;color:var(--fg)}
+.gate label{font-weight:700;font-size:14.5px;margin-top:6px}
+.gate input{font:inherit;padding:10px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--fg)}
+.gate input:focus-visible{outline:3px solid var(--green);outline-offset:1px}
+.gate .btn{align-self:flex-start;cursor:pointer}
+.gate .btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.gate-err{font-weight:600;min-height:1.5em}
