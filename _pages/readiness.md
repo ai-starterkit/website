@@ -95,7 +95,8 @@ sections:
       - type: cards
         id: for-context
         style: context
-        kicker: For context
+        heading: Background reading before you assess
+        subheading: Research on AI readiness across HBCUs, and one university's statement of AI principles, to read alongside an assessment.
         button: Visit ↗
   - type: case_studies
     id: case-studies

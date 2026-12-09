@@ -40,7 +40,7 @@
 
 {%- when "context" -%}
 {%- if items.size > 0 -%}
-<div class="ctx">{% if s.kicker %}<span class="kick">{{ s.kicker | sk_md }}</span>{% endif %}
+<div class="ctx">{% if s.kicker %}<span class="kick">{{ s.kicker | sk_md }}</span>{% endif %}{% if s.heading %}<h3 class="ctx-h">{{ s.heading | sk_md }}</h3>{% endif %}{% if s.subheading %}<p class="ctx-sub">{{ s.subheading | sk_md }}</p>{% endif %}
   {%- for it in items %}{% include source-card.html card=it button=s.button %}{% endfor -%}
 </div>
 {%- endif -%}

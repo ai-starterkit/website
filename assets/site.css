@@ -312,6 +312,8 @@ a.card.uc.share:hover{background:var(--plum-hover);border-color:var(--plum)}
 .lic .wide dt{font-family:var(--f-body)}
 .lic dd{margin:0;color:var(--muted)}
 .ctx{display:flex;flex-direction:column;gap:8px;max-width:36rem}
+.site .ctx-h{font-family:var(--f-head);font-weight:500;font-size:22px;line-height:1.2;color:var(--deep);margin:6px 0 0}
+.site .ctx-sub{font-size:14.5px;color:var(--muted);margin:0 0 4px}
 
 /* Home: six area cards in three columns; the coming-soon card is dashed and lavender */
 .kit{grid-template-columns:repeat(3,minmax(0,1fr))}
