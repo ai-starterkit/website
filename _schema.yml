@@ -31,7 +31,7 @@ sections:
       timeline: { items: { fields: [title, text, show], required: [title] } }
       split: { items: { fields: [title, body, points, show], required: [title] } }
       learn: { items: { fields: [title, label, details, text, link_text, link, show], required: [title] } }
-      community: { items: { fields: [title, tag, text, button, link, show], required: [title, link] } }
+      community: { items: { fields: [title, tag, text, button, link, new_tab, plain, show], required: [title, link] } }
       source: { resources: true }    # cards come from _resources/
       context: { resources: true }
       resource: { resources: true }

@@ -1,6 +1,7 @@
 {%- comment -%}
   A set of cards. The style sets how they look and where they come from:
     kit, criteria, timeline, split, learn, community: cards listed in the section's own "items"
+    (a community card takes new_tab: true to open its link in a new tab, and plain: true for a neutral card)
     source, context, resource: resource cards from _resources/ whose page and section match this
     section, in "order"
   "columns" (2 or 3) sets the grid for source cards. "parts" are shown inside the same box, last.
@@ -98,7 +99,7 @@
   <div class="grid uc-one">
   {%- for it in items -%}
     {%- assign url = it.link | sk_link %}
-    <a class="card uc share" href="{{ url }}"{{ url | sk_target }}><span class="tag">{{ it.tag | sk_md }}</span><h3>{{ it.title | sk_md }}</h3><p>{{ it.text | sk_md }}</p><span class="go">{{ it.button | sk_md }}</span></a>
+    <a class="card uc{% unless it.plain %} share{% endunless %}" href="{{ url }}"{% if it.new_tab %} target="_blank" rel="noopener"{% else %}{{ url | sk_target }}{% endif %}><span class="tag">{{ it.tag | sk_md }}</span><h3>{{ it.title | sk_md }}</h3><p>{{ it.text | sk_md }}</p><span class="go">{{ it.button | sk_md }}{% if it.new_tab %}<span class="vh"> (opens in a new tab)</span>{% endif %}</span></a>
   {%- endfor -%}
   </div>
 </div>

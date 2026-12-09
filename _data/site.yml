@@ -5,7 +5,7 @@
 name: AI Starter Kit
 footer:
   text: Most resources in the AI Starter Kit are free to use and share. Some have their own terms of use, and a few are commercial products. Including a resource here does not mean we endorse it.
-  link_text: Contact & Feedback
+  link_text: Contact & Use Cases
   link: contact
 menu:
   - page: home
@@ -20,12 +20,10 @@ menu:
     label: Teaching & Learning
   - page: whats-next
     label: What's next
-  - page: ai-in-practice
-    label: AI in Practice
   - page: about
     label: About
   - page: contact
-    label: Contact & Feedback
+    label: Contact & Use Cases
 contact_form:
   send_to: ai@axim.org
   name_label: Name

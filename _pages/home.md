@@ -43,7 +43,7 @@ sections:
         button: Vote →
         link: whats-next
       - title: AI in Practice
-        text: Use cases showing how other broad-access institutions are using AI, shared by the community.
+        text: Use cases from the Digital Education Council showing how institutions are putting AI to work.
         button: Open →
         link: ai-in-practice
   - type: text
