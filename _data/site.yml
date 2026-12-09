@@ -18,8 +18,6 @@ menu:
     label: Technology Architecture
   - page: teaching-learning
     label: Teaching & Learning
-  - page: whats-next
-    label: What's next
   - page: about
     label: About
   - page: contact

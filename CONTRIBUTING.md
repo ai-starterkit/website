@@ -25,7 +25,7 @@ To undo a merged change, open its pull request and select "Revert"; that opens a
 | The UNC System Office case study | `_case_studies/unc.md` |
 | An image or logo | `assets/img/` (Add file > Upload files) |
 
-The page files are `home`, `readiness` (AI Maturity Assessment), `policy`, `architecture`, `teaching-learning`, `whats-next` (What's next), `ai-in-practice`, `about` and `contact`. The Digital Education Council use cases are reproduced as published; ask a maintainer about those.
+The page files are `home`, `readiness` (AI Maturity Assessment), `policy`, `architecture`, `teaching-learning`, `ai-in-practice`, `about` and `contact` (Get Involved). The Digital Education Council use cases are reproduced as published; ask a maintainer about those.
 
 ## How the files work
 

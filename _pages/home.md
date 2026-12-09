@@ -38,10 +38,6 @@ sections:
         text: Resources for faculty and staff  bringing AI into teaching and learning.
         button: Open →
         link: teaching-learning
-      - title: What's next
-        text: Vote on the topics the AI Starter Kit should take on next, or suggest your own.
-        button: Vote →
-        link: whats-next
       - title: AI in Practice
         text: Use cases from the Digital Education Council showing how institutions are putting AI to work.
         button: Open →
