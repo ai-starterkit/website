@@ -21,6 +21,7 @@ sections:
         high: High
         intro_title: Four places an institution can stand
         intro_text: Select a quadrant to see what it means. The deeper the green, the further along the institution is.
+        footnote: "One of the assessments below, the [AI Readiness and Maturity Framework ↗](https://self-assessment.lynnerupansell.ai) from Lynnerup & Ansell, shows where your institution sits on this grid."
         caption: "The assessments below help you find where your institution stands. [Compare assessments →](#assess-overall)"
         quadrants:
           - title: Untapped upside
