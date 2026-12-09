@@ -1,21 +1,42 @@
 {%- comment -%}
-  Case studies from _case_studies/, in file-name order. Until there is one, the "fallback" strip
-  shows the three-part format they follow.
+  Case studies from _case_studies/, in file-name order. Each shows as a card with its kicker,
+  headline and summary; selecting it opens the full story in place (open_label and close_label
+  name the card's link). "cards" add cards beside them, such as an invitation to share a story.
+  Until there is a case study, the "fallback" strip shows the three-part format they follow.
 {%- endcomment -%}
 {%- assign s = include.s -%}
 {%- assign studies = site.case_studies | where_exp: "x", "x.show != false" | sort: "relative_path" -%}
-<div class="sec">{% include sec-head.html s=s %}
+{%- assign more = s.cards | where_exp: "x", "x.show != false" -%}
+<div class="sec"{% if s.id %} id="{{ page.anchor_prefix }}{{ s.id }}"{% endif %}>{% include sec-head.html s=s %}
   {% if studies.size > 0 -%}
+  <div class="cs-grid">
   {%- for cs in studies -%}
-  {%- assign cs_id = cs.slug | prepend: "case-" -%}
-<article class="usecase" aria-labelledby="{{ cs_id }}">
-  {% if cs.kicker %}<span class="kick">{{ cs.kicker | sk_md }}</span>{% endif %}
-  <h3 id="{{ cs_id }}">{{ cs.title | sk_md }}</h3>
-  <div class="uc-parts">
+  {%- assign cs_id = cs.slug | prepend: "case-" %}
+    <details class="card cs-card">
+      <summary>
+        {%- if cs.kicker %}<span class="tag">{{ cs.kicker | sk_md }}</span>{% endif -%}
+        <span class="cs-head">{{ cs.headline | default: cs.title | sk_md }}</span>
+        {%- if cs.summary %}<span class="cs-sum">{{ cs.summary | sk_md }}</span>{% endif -%}
+        <span class="go"><span class="open">{{ s.open_label | default: "Read the case study ↓" | sk_md }}</span><span class="shut">{{ s.close_label | default: "Hide the case study ↑" | sk_md }}</span></span>
+      </summary>
+      <article class="usecase" aria-labelledby="{{ cs_id }}">
+        <h3 id="{{ cs_id }}">{{ cs.title | sk_md }}</h3>
+        <div class="uc-parts">
 {{ cs.content | sk_case_parts | sk_links }}
-  </div>
-</article>
+        </div>
+      </article>
+    </details>
   {%- endfor -%}
+  {%- for it in more -%}
+    {%- assign url = it.link | sk_link %}
+    {%- capture inner %}{% if it.label %}<span class="tag">{{ it.label | sk_md }}</span>{% endif %}<span class="cs-head">{{ it.title | sk_md }}</span>{% if it.text %}<span class="cs-sum">{{ it.text | sk_md }}</span>{% endif %}{% endcapture %}
+    {%- if url != "" %}
+    <a class="card cs-more" href="{{ url }}"{{ url | sk_target }}>{{ inner }}{% if it.link_text %}<span class="go">{{ it.link_text | sk_md }}</span>{% endif %}</a>
+    {%- else %}
+    <div class="card cs-more">{{ inner }}</div>
+    {%- endif -%}
+  {%- endfor %}
+  </div>
   {%- else -%}
   <div class="casefmt">{% for it in s.fallback %}<div><b>{{ it.title | sk_md }}</b><span>{{ it.text | sk_md }}</span></div>{% endfor %}</div>
   {%- endif %}
