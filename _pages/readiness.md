@@ -54,8 +54,8 @@ sections:
       - title: You have one area in mind
         label: Start here
         details: Examine a specific area or project
-        text: Go straight to tools for a single function or initiative, such as teaching, student success or operations.
-        link_text: Find a focused tool →
+        text: Take a closer look at one area or proposed project, starting with how one university chose an AI platform.
+        link_text: See focused resources →
         link: "#specific-area-or-project"
       - title: You are not sure where to start
         label: Coming soon
