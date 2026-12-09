@@ -58,7 +58,7 @@ sections:
     on_this_page: Who's doing it
     heading: Join faculty who are already doing this
     subheading: Here's who is involved so far, and how to join them.
-    body: See how other broad-access institutions use AI on the [AI in Practice](ai-in-practice) page.
+    body: See how institutions are putting AI to work on the [AI in Practice](ai-in-practice) page.
     items:
       - title: "700+"
         text: faculty signed up for the AI for Learning course.

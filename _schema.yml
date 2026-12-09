@@ -31,7 +31,7 @@ sections:
       timeline: { items: { fields: [title, text, show], required: [title] } }
       split: { items: { fields: [title, body, points, show], required: [title] } }
       learn: { items: { fields: [title, label, details, text, link_text, link, show], required: [title] } }
-      community: { items: { fields: [title, tag, text, button, link, show], required: [title, link] } }
+      community: { items: { fields: [title, tag, text, button, link, new_tab, plain, show], required: [title, link] } }
       source: { resources: true }    # cards come from _resources/
       context: { resources: true }
       resource: { resources: true }
@@ -42,11 +42,6 @@ sections:
   callout:
     fields: [label, heading, body]
     required: [heading]
-  vote:
-    fields: [heading, subheading, body, max, options, other_title, other_text, other_placeholder, vote_label, voted_label, count_label, button, email_subject, email_intro, after_sending]
-    required: [heading, options, other_title, vote_label, voted_label, button, email_subject, after_sending]
-    lists:
-      options: { fields: [id, title, text, show], required: [id, title] }
   cta:
     fields: [kicker, heading, body, button, link, points, style]
     required: [heading, button, style]
