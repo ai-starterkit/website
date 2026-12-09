@@ -61,16 +61,10 @@ sections:
         label: Coming soon
         details: Answer five quick questions
         text: Get two or three good places to begin. It is optional, and nothing you enter is saved.
-  - type: cards
+  - type: text
     id: principles
-    style: criteria
-    items:
-      - title: Neutral by design
-        text: The Starter Kit team built one of these assessments, and it sits alongside the others as one option among many.
-      - title: A short, trusted list
-        text: We list a small set of trusted tools so you can choose quickly. The list was last reviewed in November 2026.
-      - title: Built with the field
-        text: Know a tool or a story we should include? Tell us, and we will review it for the next update.
+    style: note
+    body: "**Neutral by design.** The Starter Kit team built one of these assessments, and it sits alongside the others as one option among many. **A short, trusted list.** We list a small set of trusted tools so you can choose quickly. The list was last reviewed in November 2026."
   - type: cards
     id: assess-overall
     style: source

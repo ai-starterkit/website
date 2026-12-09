@@ -21,7 +21,7 @@ sections:
     required: [heading]
   text:
     fields: [heading, subheading, badge, body, points, source, link_text, link, style]
-    styles: [plain]
+    styles: [plain, note]
   cards:
     fields: [heading, subheading, body, kicker, button, columns, style, items, parts]
     required: [style]
