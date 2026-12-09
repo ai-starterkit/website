@@ -3,6 +3,16 @@
 # The contact form opens the visitor's email app addressed to send_to until a form service is chosen.
 
 name: AI Starter Kit
+# A simple password screen in front of every page until launch. It keeps casual visitors and search
+# engines out; anyone with the password can share it. Delete this block to remove the screen.
+# password_hash is the SHA-256 of the password in lower case; ask a maintainer to change the password.
+password_gate:
+  password_hash: 075870f3f961795392ba8dd56d9899592997ce8c7511dc2ddfb23b0ca58af181
+  heading: The AI Starter Kit is in preview
+  text: Enter the password to continue. If you need it, write to ai@axim.org.
+  label: Password
+  button: Continue
+  error: That password didn't work. Please try again.
 footer:
   text: The AI Starter Kit is shared for general information and is not legal, technical or professional advice. Most resources here are free to use and share; some have their own terms of use, and a few are commercial products. Including a resource does not mean we endorse it. AI tools on this site, such as the bots, can make mistakes, so review what they produce before you rely on it.
   link_text: Get Involved

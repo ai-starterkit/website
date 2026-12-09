@@ -18,7 +18,7 @@ A Jekyll 4 site, built by GitHub Actions and served by GitHub Pages from the `gh
 - **The DEC use cases in `_use_cases/` and `_includes/dec-collection.html` are reproduced as published.** Do not edit their text.
 - **Everything in this repository is public.** The files, pull requests and comments can be seen by anyone, and content files become the website. Never add internal notes, personal data or secrets to any file, pull request or comment.
 - **Copy style for any user-facing text:** plain executive prose, sentence case, warm but professional. No em dashes. Avoid the contrastive "not X, but Y" construction.
-- **No browser storage, no third-party trackers or analytics.** Keep the accessibility floor: keyboard operable, visible focus, reduced motion respected, alt text on every image, no horizontal scroll at phone width.
+- **No browser storage, no third-party trackers or analytics.** The one exception is the pre-launch password screen (`password_gate` in `_data/site.yml`), which sets a session cookie holding only `sk_gate=1`; it goes when that block is deleted. Keep the accessibility floor: keyboard operable, visible focus, reduced motion respected, alt text on every image, no horizontal scroll at phone width.
 - **Leave hosting alone.** Do not change repository settings, rulesets, Pages settings, domains, DNS or secrets. Describe the change needed and stop.
 
 ## How a change gets published
