@@ -552,8 +552,6 @@ a.cs-more:hover{border-color:var(--fill)}
 .jump a:hover{border-color:var(--deep);background:var(--hover)}
 
 /* ---------- Password screen in front of every page until launch (_data/site.yml password_gate) ---------- */
-html.gated body > .site{display:none}
-html:not(.gated) .gate{display:none}
 .gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--desk)}
 .gate-box{width:100%;max-width:440px;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:28px;display:flex;flex-direction:column;gap:10px}
 .gate-name{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:14px;color:var(--logo-text)}
