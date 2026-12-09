@@ -62,7 +62,7 @@ sections:
             details: Examine a specific area or project
             text: Take a closer look at one area or proposed project, starting with how one university chose an AI platform.
             link_text: See focused resources →
-            link: "#specific-area-or-project"
+            link: "#choosing-a-platform"
           - title: You are not sure where to start
             label: Coming soon
             details: Answer five quick questions
@@ -119,16 +119,12 @@ sections:
             heading: Background reading before you assess
             subheading: Research on AI readiness across HBCUs, and one university's statement of AI principles, to read alongside an assessment.
             button: Visit ↗
-      - type: text
-        id: specific-area-or-project
-        heading: Examine a specific area or project
-        body: "You may already know where you might use AI and want a closer look at what it would take, such as how prepared instructors are to use AI in their courses, or whether a proposed project needs AI at all. These resources support focused reviews like these, starting with how one university chose an AI platform."
       - type: cards
         id: choosing-a-platform
         style: source
         columns: 2
-        heading: Choosing an AI platform
-        subheading: How the University of New Mexico evaluated vendors, shared for other institutions to adapt.
+        heading: Examine a specific area or project
+        subheading: How the University of New Mexico evaluated AI platform vendors, shared for other institutions to adapt.
         button: Download ↗
   - type: group
     id: learn-from-peers
