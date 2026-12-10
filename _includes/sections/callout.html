@@ -1,5 +1,5 @@
 {%- comment -%} A highlighted note to readers, such as a question for the community, with optional buttons. {%- endcomment -%}
 {%- assign s = include.s -%}
-<div class="callout" role="note"{% if s.id %} id="{{ page.anchor_prefix }}{{ s.id }}"{% endif %}>{% if s.label %}<b class="lbl">{{ s.label | sk_md }}</b>{% endif %}<h3>{{ s.heading | sk_md }}</h3>{{ s.body | sk_md_block }}
+<div class="callout" role="note"{% if s.id %} id="{{ page.anchor_prefix }}{{ s.id }}"{% endif %}>{% if s.label %}<b class="lbl">{{ s.label | sk_md }}</b>{% endif %}<{{ hx | default: "h3" }}>{{ s.heading | sk_md }}</{{ hx | default: "h3" }}>{{ s.body | sk_md_block }}
   {%- if s.buttons.size > 0 %}<div class="row">{% for b in s.buttons %}{% if forloop.first %}{% include button.html label=b.label link=b.link class="btn" %}{% else %}{% include button.html label=b.label link=b.link %}{% endif %}{% endfor %}</div>{% endif -%}
 </div>

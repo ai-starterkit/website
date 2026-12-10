@@ -1,7 +1,8 @@
 {%- comment -%}
   Case studies from _case_studies/, in file-name order. Each shows as a card with its kicker,
   headline and summary; selecting it opens the full story in place (open_label and close_label
-  name the card's link). "cards" add cards beside them, such as an invitation to share a story.
+  name the card's link). "cards" add cards beside them, such as an invitation to share a story,
+  and "parts" (such as a callout) sit in the same grid, after the cards.
   Until there is a case study, the "fallback" strip shows the three-part format they follow.
 {%- endcomment -%}
 {%- assign s = include.s -%}
@@ -36,8 +37,14 @@
     <div class="card cs-more">{{ inner }}</div>
     {%- endif -%}
   {%- endfor %}
+  {%- for p in s.parts %}
+    {% include section.html s=p %}
+  {%- endfor %}
   </div>
   {%- else -%}
   <div class="casefmt">{% for it in s.fallback %}<div><b>{{ it.title | sk_md }}</b><span>{{ it.text | sk_md }}</span></div>{% endfor %}</div>
+  {%- for p in s.parts %}
+  {% include section.html s=p %}
+  {%- endfor %}
   {%- endif %}
 </div>
