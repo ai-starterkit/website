@@ -299,7 +299,7 @@ a.card.uc.share:hover{background:var(--plum-hover);border-color:var(--plum)}
 :root[data-theme="dark"] .callout{--call-bg:var(--note-bg);--call-line:var(--note)}
 .callout{border:1.5px dashed var(--call-line);background:var(--call-bg);border-radius:10px;padding:16px 20px;display:flex;flex-direction:column;gap:6px;max-width:760px}
 .callout .lbl{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--note);font-weight:600}
-.site .callout h3{color:var(--fg);font-size:18px;line-height:1.3}
+.site .callout h3,.site .callout h4{color:var(--fg);font-size:18px;line-height:1.3}
 .callout p{font-size:14.5px;color:var(--fg)}
 
 /* Readiness: license key and context card */
@@ -542,6 +542,8 @@ ul.plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px;f
 .cs-more{border-style:dashed;background:var(--bg)}
 .cs-more .cs-head{font-family:var(--f-head);font-size:22px;line-height:1.2;color:var(--green)}
 a.cs-more:hover{border-color:var(--fill)}
+.cs-grid > .callout{max-width:none;padding:18px 20px}
+.cs-card[open] ~ .callout{grid-column:1/-1;max-width:760px}
 
 /* ---------- Buttons under a callout, and a highlighted note on a resource card ---------- */
 .callout .row{margin-top:6px}
