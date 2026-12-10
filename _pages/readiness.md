@@ -145,21 +145,17 @@ sections:
             text: The first three steps, and why those came first.
           - title: What changed
             text: Results so far, and what they would do differently.
-        cards:
-          - label: Could be yours
-            title: Has your institution used an assessment?
-            link_text: Share your story ↓
-            link: "#input-from-the-group"
-      - type: callout
-        id: input-from-the-group
-        label: Help us improve this page
-        heading: Know an assessment we missed, or an institution that used one well?
-        body: Your suggestions shape the next update. If a colleague is working on AI strategy, send them this page too.
-        buttons:
-          - label: Suggest an assessment
-            link: contact
-          - label: Share a case study
-            link: contact
+        parts:
+          - type: callout
+            id: input-from-the-group
+            label: Help us improve this page
+            heading: Know an assessment we missed, or an institution that used one well?
+            body: Your suggestions shape the next update. If a colleague is working on AI strategy, send them this page too.
+            buttons:
+              - label: Suggest an assessment
+                link: contact
+              - label: Share a case study
+                link: contact
   - type: cta
     id: join
     style: join

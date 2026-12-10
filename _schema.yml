@@ -63,7 +63,7 @@ sections:
       examples: { fields: [title, show, tags, diagram, facts], required: [title] }
       cards: { fields: [id, show, tag, heading, body, fields, button, link], required: [heading] }
   case_studies:
-    fields: [heading, subheading, open_label, close_label, fallback, cards]
+    fields: [heading, subheading, open_label, close_label, fallback, cards, parts]
     lists:
       fallback: { fields: [title, text], required: [title] }
       cards: { fields: [label, title, text, link_text, link, show], required: [title] }
